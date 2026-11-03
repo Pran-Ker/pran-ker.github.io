@@ -419,6 +419,8 @@ const router = {
     const ctrl = this.ctrl = new AbortController();
     const my = ++this.seq;
     const fromY = window.scrollY;                             // where the reader was, read before the swap can clamp it
+    main.classList.add('is-leaving');                        // fade out while the next page loads, not after
+    const faded = wait(reduced ? 0 : 280);
     try {
       const res = await fetch(href, { headers: { 'X-Requested-With': 'white' }, signal: ctrl.signal });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -428,8 +430,7 @@ const router = {
       const next = doc.querySelector('main#main');
       const page = doc.documentElement.dataset.page || (next && next.dataset.page);
       if (!next || !page) throw new Error('not a WHITE page');
-      main.classList.add('is-leaving');
-      await wait(reduced ? 0 : 280);
+      await faded;
       if (my !== this.seq) return;
       // page scripts and mounted components tear down here, after the cross-fade: a plate that collapsed
       // mid-fade would shorten the document and jump the scroll
