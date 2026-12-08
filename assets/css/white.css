@@ -101,20 +101,20 @@
 /* 00 tokens ---------------------------------------------------------- */
 :root {
   /* palette — fixed */
-  --paper:      #ffffff;
-  --paper-2:    #f6f7f9;
-  --ink:        #0b0d10;
-  --graphite:   #3b3f45;              /* 10.6:1 */
-  --ash:        #6b7078;              /* 4.98:1 — the floor for any readable text */
-  --hair:       rgba(11,13,16,.14);
-  --hair-2:     rgba(11,13,16,.07);
-  --signal:     #c8ff00;              /* live state only: beat dot, playing, current nav, focus. never text */
-  --fig-accent: rgba(200,255,0,.38);  /* the one figure accent: signal as a tint, always under an ink hairline */
+  --paper:      #fbf8f1;
+  --paper-2:    #f1ede3;
+  --ink:        #1d2830;
+  --graphite:   #414d56;              /* 10.6:1 */
+  --ash:        #6a747b;              /* 4.98:1 — the floor for any readable text */
+  --hair:       rgba(29,40,48,.18);
+  --hair-2:     rgba(29,40,48,.09);
+  --signal:     #4d8d92;              /* live state only: beat dot, playing, current nav, focus. never text */
+  --fig-accent: rgba(77,141,146,.26);  /* the one figure accent: signal as a tint, always under an ink hairline */
   --glass:      #dfe7f2;              /* cube face tint */
   --glass-rim:  #b9c6d8;
 
   /* families */
-  --sans:  'Lab Grotesque', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --sans:  'Source Serif 4', Georgia, 'Times New Roman', serif;   /* December 2026: the watercolour theme sets everything in the serif; Lab Grotesque is no longer used */
   --mono:  'Lab Grotesque Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
@@ -283,7 +283,7 @@ main#main { position: relative; z-index: 1; padding-top: var(--top); overflow-x:
 .haze::before, main .section::before {
   content: ''; position: absolute; z-index: -1; pointer-events: none;
   inset: -96px;
-  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.94) calc(96px + var(--haze-pad)), rgba(255,255,255,.94) calc(100% - 96px - var(--haze-pad)), rgba(255,255,255,0));
+  background: linear-gradient(90deg, rgba(251,248,241,0), rgba(251,248,241,.94) calc(96px + var(--haze-pad)), rgba(251,248,241,.94) calc(100% - 96px - var(--haze-pad)), rgba(251,248,241,0));
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent);
           mask-image: linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent);
 }
@@ -300,7 +300,7 @@ main .section::before { bottom: 0; }
 .page-head__copy { position: relative; display: inline-block; max-width: 100%; }
 .page-head__copy::before, .void__copy::before {
   content: ''; position: absolute; z-index: -1; pointer-events: none; inset: -40px -48px;
-  background: rgba(255,255,255,.92);
+  background: rgba(251,248,241,.92);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 40px), transparent), linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
           mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 40px), transparent), linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   -webkit-mask-composite: source-in; mask-composite: intersect;
@@ -326,7 +326,7 @@ header.hud {
   display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
   column-gap: var(--s3); align-items: center;
   padding: 0 var(--gutter);
-  background: rgba(255,255,255,.78);
+  background: rgba(251,248,241,.78);
   -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
   border-bottom: 1px solid var(--hair);
 }
@@ -346,7 +346,7 @@ header.hud {
 .nav a::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: transparent; box-shadow: none; flex: none; transition: background var(--fast), box-shadow var(--fast); }
 .nav a[aria-current]::before { background: var(--signal); box-shadow: 0 0 0 1px var(--ink); }
 @media (pointer: coarse) {                    /* phones: no per-frame re-blur over a live canvas */
-  header.hud { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,.94); }
+  header.hud { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(251,248,241,.94); }
 }
 .transport { justify-self: end; display: inline-flex; align-items: center; gap: 12px; color: var(--graphite); min-width: 0; }
 .tp-track { display: inline-flex; gap: 8px; align-items: baseline; white-space: nowrap; font-family: var(--mono); font-size: var(--t-mono); letter-spacing: .08em; text-transform: uppercase; }
@@ -408,8 +408,8 @@ a.row { display: grid; }
 a.row .row__what { border-bottom: 0; }
 a.row:hover .row__what { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 /* featured row (Prannay picks one): the signal mark before the title and a faint signal ground; the row otherwise stays the row */
-.row--featured .row { background: linear-gradient(to right, rgba(200,255,0,.16), rgba(200,255,0,.04) 60%, transparent); }
-.row--featured .row:hover { background: linear-gradient(to right, rgba(200,255,0,.22), rgba(200,255,0,.06) 60%, transparent); }
+.row--featured .row { background: linear-gradient(to right, rgba(77,141,146,.16), rgba(77,141,146,.04) 60%, transparent); }
+.row--featured .row:hover { background: linear-gradient(to right, rgba(77,141,146,.22), rgba(77,141,146,.06) 60%, transparent); }
 .row--featured .row__what { position: relative; padding-left: 18px; }
 .row--featured .row__what::before { content: ''; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; background: var(--signal); box-shadow: 0 0 0 1px var(--ink); }
 
@@ -419,7 +419,7 @@ a.row:hover .row__what { text-decoration: underline; text-decoration-thickness: 
 /* the plate arrives washed toward white and resolves fully once in view: the resolved state is the picture itself */
 .fig__plate > img, .fig__plate > video { width: 100%; height: 100%; object-fit: cover; filter: saturate(.3) contrast(.85) brightness(1.1); opacity: .55; transition: opacity 1.2s var(--ease-io), filter 1.2s var(--ease-io); }
 .fig__plate > img { object-fit: contain; }                         /* a still is never cropped; the plate takes its ratio */
-.fig__plate::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(255,255,255,.45), rgba(255,255,255,.08) 45%, rgba(255,255,255,.45)); transition: opacity 1.2s var(--ease-io); }
+.fig__plate::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(251,248,241,.45), rgba(251,248,241,.08) 45%, rgba(251,248,241,.45)); transition: opacity 1.2s var(--ease-io); }
 .fig.is-in .fig__plate > img, .fig.is-in .fig__plate > video { opacity: 1; filter: none; }
 .fig.is-in .fig__plate::after { opacity: 0; }
 .fig__play { position: absolute; right: 8px; bottom: 8px; z-index: 1; width: 28px; height: 28px; display: grid; place-items: center; background: var(--paper); border: 1px solid var(--hair); color: var(--ink); transition: border-color var(--fast); }
@@ -458,7 +458,7 @@ a.row:hover .row__what { text-decoration: underline; text-decoration-thickness: 
 .hero__lede { position: relative; z-index: 1; margin-top: clamp(28px, 4vh, 48px); }
 .hero__lede::before {                                               /* the floor's hairlines stay out of the serif */
   content: ''; position: absolute; z-index: -1; pointer-events: none; inset: -40px -48px;
-  background: rgba(255,255,255,.92);
+  background: rgba(251,248,241,.92);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 40px), transparent), linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
           mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 40px), transparent), linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   -webkit-mask-composite: source-in; mask-composite: intersect;
@@ -582,17 +582,17 @@ a.row:hover .row__what { text-decoration: underline; text-decoration-thickness: 
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
     linear-gradient(168deg, #fdfcf9 0%, #f8f6f0 58%, #f1eee6 100%);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(80,70,50,.08), 0 0 0 .5px rgba(40,32,20,.16), 0 1px 1px rgba(30,24,14,.14), 0 4px 6px -2px rgba(30,24,14,.16), 0 14px 22px -12px rgba(30,24,14,.28);
+  box-shadow: inset 0 0 0 1px rgba(251,248,241,.7), inset 0 -1px 2px rgba(80,70,50,.08), 0 0 0 .5px rgba(40,32,20,.16), 0 1px 1px rgba(30,24,14,.14), 0 4px 6px -2px rgba(30,24,14,.16), 0 14px 22px -12px rgba(30,24,14,.28);
   rotate: var(--tilt, 0deg); translate: var(--dx, 0px) var(--dy, 0px); cursor: zoom-in; text-align: left;
   transition: rotate .5s var(--ease-out), box-shadow .5s var(--ease-out), translate .5s var(--ease-out);
 }
 .gallery__item--mini { --pad-x: 7.4%; --pad-t: 9%; --chin: 27%; }
 .gallery__item[hidden] { display: none; }
-.gallery__item:hover { rotate: calc(var(--tilt, 0deg) * .25); translate: var(--dx, 0px) calc(var(--dy, 0px) - 4px); z-index: 2; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(80,70,50,.08), 0 0 0 .5px rgba(40,32,20,.16), 0 2px 2px rgba(30,24,14,.12), 0 10px 14px -4px rgba(30,24,14,.16), 0 28px 34px -16px rgba(30,24,14,.32); }
+.gallery__item:hover { rotate: calc(var(--tilt, 0deg) * .25); translate: var(--dx, 0px) calc(var(--dy, 0px) - 4px); z-index: 2; box-shadow: inset 0 0 0 1px rgba(251,248,241,.7), inset 0 -1px 2px rgba(80,70,50,.08), 0 0 0 .5px rgba(40,32,20,.16), 0 2px 2px rgba(30,24,14,.12), 0 10px 14px -4px rgba(30,24,14,.16), 0 28px 34px -16px rgba(30,24,14,.32); }
 .gallery__photo { position: relative; display: block; overflow: hidden; aspect-ratio: var(--ar, 1.5); background: #1b1a18; border-radius: 1px; }
 /* the film: the window sits a hair below the frame, with a soft vignette and a diagonal sheen across the gloss */
 .gallery__photo::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(118deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 68%, rgba(255,255,255,.05) 100%), radial-gradient(120% 120% at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,12,4,.22) 100%);
+  background: linear-gradient(118deg, rgba(251,248,241,.13) 0%, rgba(251,248,241,0) 32%, rgba(251,248,241,0) 68%, rgba(251,248,241,.05) 100%), radial-gradient(120% 120% at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,12,4,.22) 100%);
   box-shadow: inset 0 0 0 1px rgba(20,14,6,.28), inset 0 1px 3px rgba(0,0,0,.35); }
 /* the note is written by hand in the chin: felt-tip ink, never quite level, never starting at the same place */
 .gallery__note { display: flex; align-items: center; min-height: 0; aspect-ratio: auto; padding: 8px 2% 10px calc(1% + var(--indent, 0%)); font-family: 'Reenie Beanie', var(--serif); font-style: normal; font-size: clamp(1.25rem, 1.05rem + .55vw, 1.6rem); line-height: 1; letter-spacing: .01em; color: #1c2536; opacity: .9; rotate: var(--hand, -1deg); transform-origin: 0 50%; text-wrap: balance; }
@@ -610,13 +610,13 @@ a.row:hover .row__what { text-decoration: underline; text-decoration-thickness: 
 .gallery__open { display: block; width: 100%; height: 100%; }
 .gallery__open:focus-visible { outline: none; box-shadow: none; }
 .gallery__item:has(.gallery__open:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--signal); }
-.gallery__play { position: absolute; right: 10px; bottom: 10px; z-index: 1; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--ink); }
+.gallery__play { position: absolute; right: 10px; bottom: 10px; z-index: 1; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: rgba(251,248,241,.92); color: var(--ink); }
 .gallery__play svg { width: 8px; height: 8px; }
 .gallery__play[hidden] { display: none; }
 .gallery__play[data-on="true"] .ico-off, .gallery__play:not([data-on="true"]) .ico-on { display: none; }
 /* the lightbox lives on <body> (main#main is its own stacking context under the HUD). The media cell fills the stage;
    gallery.js sizes .lightbox__pic from the item's own w/h so a video with no metadata yet still has a box. */
-.lightbox { position: fixed; inset: 0; z-index: 70; display: grid; grid-template-rows: auto 1fr auto; background: rgba(255,255,255,.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding: 16px var(--gutter); }
+.lightbox { position: fixed; inset: 0; z-index: 70; display: grid; grid-template-rows: auto 1fr auto; background: rgba(251,248,241,.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding: 16px var(--gutter); }
 .lightbox[hidden] { display: none; }
 .lightbox__bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); }
 .lightbox__stage { display: grid; place-items: center; min-height: 0; position: relative; padding: 0 56px; }
@@ -660,7 +660,7 @@ body.has-lightbox { overflow: hidden; }
 .void a { border-bottom: 1px solid var(--hair); } .void a:hover { border-color: var(--ink); }
 
 /* 17 foot ------------------------------------------------------------ */
-footer.foot { position: relative; z-index: 1; padding: 0 0 40px; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.94) 96px); }
+footer.foot { position: relative; z-index: 1; padding: 0 0 40px; background: linear-gradient(to bottom, rgba(251,248,241,0), rgba(251,248,241,.94) 96px); }
 .foot > .wrap { position: relative; padding-top: clamp(48px, 8vh, 96px); }
 .foot > .wrap::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--hair); }   /* the rule spans the content, like every section rule */
 .foot .grid { row-gap: var(--s5); }
@@ -791,3 +791,53 @@ main#main.is-entering { animation: mainIn .9s var(--ease-out) both; }
   a[href^="http"]::after { content: ' (' attr(href) ')'; font-size: .8em; color: #666; }
   footer.foot { background: #fff; }
 }
+
+
+/* ======================================================================================================
+   WATERCOLOUR (December 2026) — the theme that goes with the painting. Prannay asked for chrome that matches
+   the Homer watercolour instead of the white/grotesque/lime system: warm paper, storm-blue ink, sea-teal as
+   the one accent, everything in Source Serif, brush marks instead of dots and hairline bars, and the painting
+   washing in on arrival. These rules sit last and win over the WHITE rules above.
+   ====================================================================================================== */
+:root {
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cfilter id='r' x='-5%25' y='-60%25' width='110%25' height='220%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .5' numOctaves='2' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5'/%3E%3C/filter%3E%3Cg filter='url(%23r)' fill='none' stroke-linecap='round'%3E%3Cpath d='M3 8c20-3 38-2 57-1s38 2 57-2' stroke='%234d8d92' stroke-opacity='.5' stroke-width='6'/%3E%3Cpath d='M8 9c24-2 50 1 104-2' stroke='%232f6f78' stroke-opacity='.35' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .22 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* the painting washes in like wet pigment settling, then drifts very slowly */
+body::before { inset: -3%; animation: wc-wash 2.6s var(--ease-out) both, wc-drift 70s ease-in-out 2.6s infinite alternate; }
+body::after { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: var(--grain); mix-blend-mode: multiply; opacity: .7; }   /* cold-press paper over the whole ground */
+@keyframes wc-wash { from { opacity: 0; filter: blur(22px) saturate(.5); transform: scale(1.06); } 60% { opacity: 1; } to { opacity: 1; filter: none; transform: none; } }
+@keyframes wc-drift { from { transform: none; } to { transform: scale(1.035) translate3d(-.8%, -.6%, 0); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+/* header: no bar. A wash of paper that thins out downwards; the name in italic, the pages as plain words */
+header.hud { background: linear-gradient(to bottom, rgba(251,248,241,.97) 0%, rgba(251,248,241,.95) 68%, rgba(251,248,241,0) 100%); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; height: calc(var(--hud-h) + 18px); padding-bottom: 18px; grid-template-columns: auto 1fr; }
+.wordmark { font-style: italic; font-size: 1.25rem; letter-spacing: -.01em; font-weight: 400; }
+.nav { justify-content: flex-end; gap: clamp(18px, 2.2vw, 34px); }
+.nav a { font-size: 1.0625rem; letter-spacing: 0; color: var(--graphite); }
+.nav a::before { display: none; }
+.nav a::after { left: -6px; right: -6px; bottom: -3px; height: 9px; background: var(--brush) center / 100% 100% no-repeat; opacity: 0; transform: scaleX(.2); transform-origin: 0 50%; transition: opacity .35s var(--ease-out), transform .5s var(--ease-out); }
+.nav a:hover::after { right: -6px; opacity: .6; transform: none; }
+.nav a[aria-current]::after { right: -6px; opacity: 1; transform: none; }
+.subnav a[aria-current]::before { width: 14px; height: 7px; border-radius: 0; box-shadow: none; background: var(--brush) center / 100% 100% no-repeat; }
+
+/* type: one serif. Display sizes get optical tightening, not the grotesque's tracking */
+.display { font-weight: 400; letter-spacing: -.03em; line-height: .96; font-variation-settings: 'opsz' 60; }
+.page-head h1 { font-weight: 400; letter-spacing: -.025em; font-variation-settings: 'opsz' 60; }
+.sh h2, .sh .sh__title { font-size: 1.375rem; font-style: italic; letter-spacing: -.01em; }
+.row__what { font-size: 1.1875rem; letter-spacing: -.005em; }
+.row__num { font-weight: 400; letter-spacing: -.02em; }
+/* metadata: small italic serif in place of uppercase mono */
+.sh__meta, .row__meta, .row__yr, .row__where, .row__unit, .gallery__count, .foot__base, .mono:not(.mono--as-is), .fig__meta, .essay__meta, .lightbox__cap, .contacts .k { font-family: var(--serif); font-style: italic; font-size: .9375rem; letter-spacing: 0; text-transform: none; }
+.foot__links { font-size: 1rem; }
+.gallery__filter, .pill { font-size: 1rem; background: rgba(251,248,241,.8); }
+.gallery__filter[aria-pressed="true"], .pill[aria-pressed="true"] { background: var(--fig-accent); border-color: var(--signal); }
+/* rules: the section rule is a dry brush line, not a hairline */
+.sh { border-top: 0; position: relative; }
+.sh::before { content: ''; position: absolute; left: -4px; right: -4px; top: -4px; height: 8px; background: var(--brush) center / 100% 100% no-repeat; opacity: .55; }
+.foot > .wrap::before { height: 8px; background: var(--brush) center / 100% 100% no-repeat; opacity: .55; }
+@media (max-width: 1000px) {
+  header.hud { height: auto; padding-bottom: 14px; grid-template-columns: auto minmax(0, 1fr); }
+  .nav { justify-content: flex-start; border-top: 0; }
+}
+.row--featured .row__what::before { width: 12px; height: 8px; top: .5em; box-shadow: none; background: var(--brush) center / 100% 100% no-repeat; }

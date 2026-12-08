@@ -11,7 +11,7 @@
   "h": 1280,
   "duration": 9.3,
   "alt": "Green laser over a crowd at a night event in San Francisco, 2025",
-  "note": "Green laser, full room. Every event in the city that year."
+  "note": "Green laser over the crowd"
  },
  {
   "id": "mc-02",
@@ -25,7 +25,7 @@
   "h": 1280,
   "duration": 8.5,
   "alt": "A photo-booth print strip held up in a dark room, San Francisco, 2025",
-  "note": "Photo-booth strip. Proof we were there."
+  "note": "Photo booth strip"
  },
  {
   "id": "presidio-01",
@@ -37,8 +37,8 @@
   "thumb": "/assets/gallery/thumb/presidio-01.jpg",
   "w": 1800,
   "h": 1438,
-  "alt": "A party seen from a grand staircase under a chandelier, Presidio, San Francisco, 2024",
-  "note": "The view from the stairs. Chandelier did most of the work."
+  "alt": "An anti-aging party seen from a grand staircase under a chandelier, Presidio, San Francisco, 2024",
+  "note": "Anti-aging party from the stairs"
  },
  {
   "id": "presidio-02",
@@ -50,8 +50,8 @@
   "thumb": "/assets/gallery/thumb/presidio-02.jpg",
   "w": 1800,
   "h": 1206,
-  "alt": "Group photo of the whole party at the top of the stairs, Presidio, 2024",
-  "note": "Everyone at the top of the stairs, for once in one frame."
+  "alt": "Group photo of everyone at an anti-aging party at the top of the stairs, Presidio, San Francisco, 2024",
+  "note": "Anti-aging party group photo"
  },
  {
   "id": "presidio-03",
@@ -64,7 +64,7 @@
   "w": 1800,
   "h": 1350,
   "alt": "Night sky with thin clouds over the Presidio, San Francisco, 2024",
-  "note": "Thin clouds over the Presidio. Stayed out late for this."
+  "note": "Clouds over the Presidio"
  },
  {
   "id": "presidio-04",
@@ -77,7 +77,7 @@
   "w": 1284,
   "h": 714,
   "alt": "Friends on a lawn at night, Presidio, San Francisco, 2024",
-  "note": "On the lawn after dark."
+  "note": "Friends on the lawn"
  },
  {
   "id": "presidio-05",
@@ -89,8 +89,8 @@
   "thumb": "/assets/gallery/thumb/presidio-05.jpg",
   "w": 1284,
   "h": 714,
-  "alt": "A small delivery robot rolling across a tiled floor at a house party, Presidio, 2024",
-  "note": "A delivery robot crashed the party. Nobody minded."
+  "alt": "A small delivery robot rolling across a tiled floor at an anti-aging party, Presidio, San Francisco, 2024",
+  "note": "Delivery robot at anti-aging party"
  },
  {
   "id": "presidio-06",
@@ -103,7 +103,7 @@
   "w": 1284,
   "h": 714,
   "alt": "Friends sitting in a circle on the grass at night, Presidio, San Francisco, 2024",
-  "note": "A circle on the grass, talking until it got cold."
+  "note": "Circle on the grass"
  },
  {
   "id": "stanford-01",
@@ -116,7 +116,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Lecture hall at Stanford with slides on two screens, students on laptops, 2024",
-  "note": "Two screens of slides, a room of laptops."
+  "note": "Slides on both screens"
  },
  {
   "id": "stanford-02",
@@ -130,7 +130,7 @@
   "h": 960,
   "duration": 5.2,
   "alt": "Arches and mosaics inside Stanford Memorial Church, 2024",
-  "note": "Memorial Church. Arches and mosaics, every inch."
+  "note": "Memorial Church arches and mosaics"
  },
  {
   "id": "stanford-03",
@@ -143,7 +143,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "The dome and altar of Stanford Memorial Church, 2024",
-  "note": "The dome over the altar."
+  "note": "Dome over the altar"
  },
  {
   "id": "stanford-04",
@@ -156,7 +156,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Stanford Memorial Church interior from the pews, 2024",
-  "note": "From the pews. Quietest room on campus."
+  "note": "View from the pews"
  },
  {
   "id": "stanford-05",
@@ -170,7 +170,7 @@
   "h": 1280,
   "duration": 3.2,
   "alt": "Mosaic ceiling and stained glass in Stanford Memorial Church, 2024",
-  "note": "Mosaic ceiling, stained glass."
+  "note": "Mosaic ceiling and stained glass"
  },
  {
   "id": "stanford-06",
@@ -184,7 +184,7 @@
   "h": 1280,
   "duration": 3.0,
   "alt": "The organ loft of Stanford Memorial Church, 2024",
-  "note": "The organ loft."
+  "note": "The organ loft"
  },
  {
   "id": "stanford-07",
@@ -197,7 +197,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "A gold mosaic above a carved screen in Stanford Memorial Church, 2024",
-  "note": "Gold mosaic above the carved screen."
+  "note": "Gold mosaic above the screen"
  },
  {
   "id": "stanford-08",
@@ -210,7 +210,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Stained-glass window in Stanford Memorial Church, 2024",
-  "note": "One window, a lot of colour."
+  "note": "Stained glass window"
  },
  {
   "id": "stanford-09",
@@ -223,7 +223,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "EE 364A convex optimization lecture at Stanford, laptop open in the front row, 2024",
-  "note": "EE 364A, front row. Convex optimization under Stephen Boyd."
+  "note": "EE 364A, front row"
  },
  {
   "id": "stanford-10",
@@ -236,7 +236,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Audience in a Stanford hall with chandeliers before a talk, 2024",
-  "note": "Chandeliers, before the talk began."
+  "note": "Before the talk"
  },
  {
   "id": "stanford-11",
@@ -249,7 +249,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "A Stanford courtyard with a fountain, red brick and arcades under a blue sky, 2024",
-  "note": "Fountain, red brick, arcades. Blue sky on cue."
+  "note": "Stanford courtyard fountain"
  },
  {
   "id": "stanford-12",
@@ -262,7 +262,7 @@
   "w": 1800,
   "h": 1350,
   "alt": "Stanford lecture hall, the instructor at the board, students on laptops, 2024",
-  "note": "Instructor at the board. Students on laptops."
+  "note": "Instructor at the board"
  },
  {
   "id": "stanford-13",
@@ -276,7 +276,7 @@
   "h": 1280,
   "duration": 41.6,
   "alt": "Two speakers at an outdoor event on the Stanford campus, 2024",
-  "note": "Two speakers outside on campus."
+  "note": "Two speakers outdoors"
  },
  {
   "id": "stanford-14",
@@ -289,7 +289,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Hoover Tower at dusk from Palm Drive, Stanford, 2024",
-  "note": "Hoover Tower at dusk from Palm Drive."
+  "note": "Hoover Tower at dusk"
  },
  {
   "id": "stanford-15",
@@ -302,7 +302,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "The Oval at Stanford at sunset, 2024",
-  "note": "The Oval at sunset."
+  "note": "The Oval at sunset"
  },
  {
   "id": "stanford-16",
@@ -315,7 +315,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Prannay Hebbar, selfie with a guest badge on a company visit, Stanford, 2024",
-  "note": "Guest badge on. Company visit."
+  "note": "Company visit selfie"
  },
  {
   "id": "stanford-17",
@@ -327,8 +327,8 @@
   "thumb": "/assets/gallery/thumb/stanford-17.jpg",
   "w": 1800,
   "h": 2400,
-  "alt": "A guest speaker talking with students after a session at Stanford, 2024",
-  "note": "The questions after the talk were the best part."
+  "alt": "Paul Graham talking with students after a session at Stanford, 2024",
+  "note": "Paul Graham with students"
  },
  {
   "id": "stanford-18",
@@ -341,7 +341,7 @@
   "w": 1800,
   "h": 1350,
   "alt": "A Stanford group walking the aisle of a data center on a tour, 2024",
-  "note": "Data center tour. Long aisle, loud fans."
+  "note": "Data center tour"
  },
  {
   "id": "stanford-19",
@@ -354,7 +354,7 @@
   "w": 1800,
   "h": 1350,
   "alt": "The Stanford group between server racks on a data center tour, 2024",
-  "note": "Between the racks."
+  "note": "Between the server racks"
  },
  {
   "id": "stanford-20",
@@ -367,7 +367,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Prannay Hebbar with a Stanford group outside Intel headquarters in Santa Clara, 2024",
-  "note": "Outside Intel HQ, Santa Clara, with the Stanford group."
+  "note": "Group outside Intel HQ"
  },
  {
   "id": "trips-01",
@@ -380,7 +380,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "A Ferrari Daytona SP3 V12 engine on display, 2025",
-  "note": "A Ferrari Daytona SP3 V12. Stared too long."
+  "note": "Ferrari Daytona SP3 V12"
  },
  {
   "id": "trips-02",
@@ -393,7 +393,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Prannay Hebbar in front of the fountain at the Forum Shops, Las Vegas, 2025",
-  "note": "The fountain at the Forum Shops, Las Vegas."
+  "note": "Forum Shops fountain"
  },
  {
   "id": "trips-03",
@@ -406,7 +406,7 @@
   "w": 1800,
   "h": 1350,
   "alt": "Prannay Hebbar and a friend beside a Formula 1 car at the Forum Shops, Las Vegas, 2025",
-  "note": "Next to a Formula 1 car in Vegas."
+  "note": "Formula 1 car in Vegas"
  },
  {
   "id": "trips-04",
@@ -419,7 +419,7 @@
   "w": 1800,
   "h": 1466,
   "alt": "Prannay Hebbar and a friend between two red Ferraris at a car show, 2025",
-  "note": "Two red Ferraris and two of us."
+  "note": "Between two red Ferraris"
  },
  {
   "id": "trips-05",
@@ -432,7 +432,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "A robot dog walking across an apartment living room, 2025",
-  "note": "A robot dog in the living room."
+  "note": "Robot dog indoors"
  },
  {
   "id": "trips-06",
@@ -446,7 +446,7 @@
   "h": 1280,
   "duration": 17.0,
   "alt": "Driving a robot dog around an apartment with a controller, 2025",
-  "note": "Driving it with a controller. Harder than it looks."
+  "note": "Driving the robot dog"
  },
  {
   "id": "trips-07",
@@ -459,7 +459,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "On a San Francisco rooftop with Coit Tower behind, 2025",
-  "note": "A San Francisco rooftop, Coit Tower behind."
+  "note": "Coit Tower from the rooftop"
  },
  {
   "id": "trips-08",
@@ -472,7 +472,7 @@
   "w": 1800,
   "h": 1350,
   "alt": "Prannay Hebbar and a friend, sunset selfie by the Pacific, 2025",
-  "note": "Sunset by the Pacific."
+  "note": "Sunset selfie by the Pacific"
  },
  {
   "id": "trips-09",
@@ -485,7 +485,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "A coastal path and a lone tree at sunset on the California coast, 2025",
-  "note": "A coastal path and one tree."
+  "note": "Lone tree by the path"
  },
  {
   "id": "trips-10",
@@ -498,7 +498,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Hiking a trail into the Grand Canyon, 2025",
-  "note": "Down into the Grand Canyon."
+  "note": "Hiking into the Grand Canyon"
  },
  {
   "id": "trips-11",
@@ -511,7 +511,7 @@
   "w": 1800,
   "h": 1350,
   "alt": "The Grand Canyon at dawn with the moon still up, 2025",
-  "note": "Dawn at the Grand Canyon. The moon still up."
+  "note": "Grand Canyon moon at dawn"
  },
  {
   "id": "trips-12",
@@ -524,7 +524,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "A sleeping bag laid out in the back of a car on a road trip, 2025",
-  "note": "Road-trip bed. The back of the car."
+  "note": "Sleeping bag in the car"
  },
  {
   "id": "trips-13",
@@ -537,7 +537,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Prannay Hebbar and a friend at the Grand Canyon, 2025",
-  "note": "At the rim, Grand Canyon."
+  "note": "Together at the Grand Canyon"
  },
  {
   "id": "trips-14",
@@ -550,7 +550,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Prannay Hebbar, mirror selfie in a cap beside a rusted car on Route 66, Arizona, 2025",
-  "note": "Route 66. Cap, mirror, rusted car."
+  "note": "Route 66 mirror selfie"
  },
  {
   "id": "trips-15",
@@ -563,7 +563,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Prannay Hebbar taking a photo on Route 66, Arizona, 2025",
-  "note": "Taking a photo of Route 66."
+  "note": "Taking photos on Route 66"
  },
  {
   "id": "trips-16",
@@ -576,7 +576,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Route 66 roadside kitsch: a mock jail and a Rat Fink figure, Arizona, 2025",
-  "note": "Route 66 kitsch: a mock jail and Rat Fink."
+  "note": "Mock jail and Rat Fink"
  },
  {
   "id": "halloween-01",
@@ -589,7 +589,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Prannay Hebbar and a friend on a San Francisco street on Halloween, 2025",
-  "note": "Halloween on a San Francisco street."
+  "note": "Halloween in San Francisco"
  },
  {
   "id": "halloween-02",
@@ -602,7 +602,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Prannay Hebbar in a cap and denim jacket on Halloween night, San Francisco, 2025",
-  "note": "Cap and denim. The costume was low effort."
+  "note": "Cap and denim jacket"
  },
  {
   "id": "halloween-03",
@@ -615,7 +615,7 @@
   "w": 1800,
   "h": 1350,
   "alt": "Prannay Hebbar with friends and a breathalyzer costume at a Halloween party, 2025",
-  "note": "Somebody came as a breathalyzer."
+  "note": "Breathalyzer costume"
  },
  {
   "id": "halloween-04",
@@ -628,7 +628,7 @@
   "w": 1800,
   "h": 1350,
   "alt": "Prannay Hebbar with friends in costume, one as the Joker, Halloween in San Francisco, 2025",
-  "note": "The Joker showed up."
+  "note": "Friends with the Joker"
  },
  {
   "id": "halloween-05",
@@ -642,7 +642,7 @@
   "h": 1280,
   "duration": 7.5,
   "alt": "A San Francisco street strung with lights on Halloween night, 2025",
-  "note": "A whole street in lights."
+  "note": "Street lights on Halloween"
  },
  {
   "id": "halloween-06",
@@ -655,7 +655,7 @@
   "w": 1800,
   "h": 1350,
   "alt": "Prannay Hebbar with friends in costume on Halloween night, San Francisco, 2025",
-  "note": "Costumes, late, San Francisco."
+  "note": "Friends in costume"
  },
  {
   "id": "random-01",
@@ -668,7 +668,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "A card reading Vaguely aware of social norms, with a cat drawing, 2025",
-  "note": "“Vaguely aware of social norms.” Accurate."
+  "note": "Card with a cat drawing"
  },
  {
   "id": "random-02",
@@ -681,7 +681,7 @@
   "w": 1800,
   "h": 2400,
   "alt": "Prannay Hebbar, selfie under a tree with the sun behind, 2025",
-  "note": "Under a tree, sun behind."
+  "note": "Selfie under a tree"
  },
  {
   "id": "random-03",
@@ -694,6 +694,6 @@
   "w": 1800,
   "h": 1350,
   "alt": "Prannay Hebbar in a cap between cypress trees above a pool, 2025",
-  "note": "Cypress trees above a pool."
+  "note": "Between the cypress trees"
  }
 ]
