@@ -77,10 +77,10 @@
                      .pull (pull quote) .fn (footnotes) .pn (prev/next; aria-label "Previous and next essay";
                      a lone next link keeps the right column)
    13  principles    .subnav (sticky in-page nav) .principles (nav + content grid; one hairline + ~120px between sections)
-   14  gallery       column masonry on white (the contract gallery.js builds to): .gallery .gallery__head
+   14  gallery       column masonry of instant prints (the contract gallery.js builds to): .gallery .gallery__head
                      .gallery__count .gallery__filters .gallery__filter[aria-pressed] (also .pills / .pill:
                      the same quiet filter for any filtered list) .gallery__cols (4 / 3 / 2 at 1100 / 720, or
-                     --cols from JS) .gallery__col .gallery__item(--ar; .is-loaded fades from white; .is-moving
+                     --cols from JS) .gallery__col .gallery__item(white print, --tilt; .gallery__photo(--ar) + .gallery__note; .is-loaded fades from white; .is-moving
                      = FLIP; .is-leaving/.is-entering = filter fade) .gallery__open (fills a video item; the
                      play button sits beside it, never inside a link) .gallery__play ;
                      .lightbox (on <body>) .lightbox__bar .lightbox__stage .lightbox__media .lightbox__pic
@@ -157,6 +157,7 @@
 }
 
 /* 01 fonts ----------------------------------------------------------- */
+@font-face { font-family: 'Reenie Beanie'; src: url('/assets/fonts/ReenieBeanie-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }   /* the handwriting on the gallery prints (OFL) */
 @font-face { font-family: 'Lab Grotesque'; font-style: normal; font-weight: 300; font-display: swap; src: url('/assets/fonts/LabGrotesque-Light.woff2') format('woff2'); }
 @font-face { font-family: 'Lab Grotesque'; font-style: italic; font-weight: 300; font-display: swap; src: url('/assets/fonts/LabGrotesque-LightItalic.woff2') format('woff2'); }
 @font-face { font-family: 'Lab Grotesque'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/LabGrotesque-Regular.woff2') format('woff2'); }
@@ -196,7 +197,8 @@ button:disabled { cursor: default; }
 [id] { scroll-margin-top: calc(var(--top) + 24px); }             /* every anchor lands under the fixed HUD */
 
 /* 03 ground ---------------------------------------------------------- */
-html { background: var(--paper); color: var(--ink); }
+html { background: var(--paper); color: var(--ink); overscroll-behavior: none; }   /* no rubber-band at the page ends: pulling past the top or bottom shows nothing */
+body { overscroll-behavior: none; }
 body {
   font-family: var(--sans);
   font-size: var(--t0);
@@ -209,6 +211,12 @@ body {
   font-feature-settings: 'kern' 1, 'liga' 1;
   overflow-x: hidden;
 }
+/* the ground is a painting (December 2026): Winslow Homer, "Breaking Storm, Coast of Maine", 1894, watercolour
+   (Art Institute of Chicago, public domain). It is fixed behind every page; the hero shows it at full strength and
+   every text block sits on the feathered white ground (.haze, now on every .section). A fixed pseudo-element,
+   not background-attachment: fixed, because iOS Safari does not honour that. */
+body::before { content: ''; position: fixed; inset: 0; z-index: -3; pointer-events: none; background: var(--paper) url('/assets/images/sea.webp') center / cover no-repeat; }
+.floor { display: none; }
 canvas#cubes { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; }
 .floor {
   position: fixed; left: -20vw; right: -20vw; bottom: 0; z-index: -1;
@@ -270,16 +278,16 @@ main#main { position: relative; z-index: 1; padding-top: var(--top); overflow-x:
    middle), feathered over 96px at top and bottom and from the text edge outward, so a cube crossing it
    dims gradually and nobody can see where the ground ends. On a .section it stops at the section's bottom
    and feathers inside the section padding, so the next block sits on the raw field. */
-.haze { position: relative; --haze-pad: 0px; }
-.haze.wrap { --haze-pad: var(--gutter); }
-.haze::before {
+.haze, main .section { position: relative; --haze-pad: 0px; }
+.haze.wrap, main .section.wrap { --haze-pad: var(--gutter); }
+.haze::before, main .section::before {
   content: ''; position: absolute; z-index: -1; pointer-events: none;
   inset: -96px;
   background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.94) calc(96px + var(--haze-pad)), rgba(255,255,255,.94) calc(100% - 96px - var(--haze-pad)), rgba(255,255,255,0));
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent);
           mask-image: linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent);
 }
-.section.haze::before { bottom: 0; }
+main .section::before { bottom: 0; }
 .col { max-width: 720px; }                                         /* a copy column narrower than the wrap (Contact) */
 /* the secondary-page head: title at the essay-title scale, the lede under it, one feathered white ground behind the copy
    (the same ground as the home lede) so the field never crosses the words. Markup:
@@ -566,17 +574,38 @@ a.row:hover .row__what { text-decoration: underline; text-decoration-thickness: 
 .gallery__filter:hover, .pill:hover { border-color: var(--graphite); color: var(--ink); }
 .gallery__filter[aria-pressed="true"], .pill[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }   /* selected: the hairline promoted to ink (dashed is the add/placeholder affordance) */
 .gallery__filter:focus-visible, .pill:focus-visible { border-radius: 999px; }
-.gallery__cols { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+.gallery__cols { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--gap); align-items: start; padding-inline: 4px; }
 .gallery__col { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
-.gallery__item { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 10px; overflow: hidden; aspect-ratio: var(--ar, 1.5); background: var(--paper-2); cursor: zoom-in; transform: translateZ(0); }
+.gallery__item {   /* an instant print: Instax proportions (thin top and sides, a deep chin), warm paper with grain, a little askew and off the grid */
+  --pad-x: 4.4%; --pad-t: 5.6%; --chin: 15%;
+  position: relative; display: block; width: 100%; padding: var(--pad-t) var(--pad-x) 0; border: 0; border-radius: 3px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(168deg, #fdfcf9 0%, #f8f6f0 58%, #f1eee6 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(80,70,50,.08), 0 0 0 .5px rgba(40,32,20,.16), 0 1px 1px rgba(30,24,14,.14), 0 4px 6px -2px rgba(30,24,14,.16), 0 14px 22px -12px rgba(30,24,14,.28);
+  rotate: var(--tilt, 0deg); translate: var(--dx, 0px) var(--dy, 0px); cursor: zoom-in; text-align: left;
+  transition: rotate .5s var(--ease-out), box-shadow .5s var(--ease-out), translate .5s var(--ease-out);
+}
+.gallery__item--mini { --pad-x: 7.4%; --pad-t: 9%; --chin: 27%; }
 .gallery__item[hidden] { display: none; }
+.gallery__item:hover { rotate: calc(var(--tilt, 0deg) * .25); translate: var(--dx, 0px) calc(var(--dy, 0px) - 4px); z-index: 2; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(80,70,50,.08), 0 0 0 .5px rgba(40,32,20,.16), 0 2px 2px rgba(30,24,14,.12), 0 10px 14px -4px rgba(30,24,14,.16), 0 28px 34px -16px rgba(30,24,14,.32); }
+.gallery__photo { position: relative; display: block; overflow: hidden; aspect-ratio: var(--ar, 1.5); background: #1b1a18; border-radius: 1px; }
+/* the film: the window sits a hair below the frame, with a soft vignette and a diagonal sheen across the gloss */
+.gallery__photo::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 68%, rgba(255,255,255,.05) 100%), radial-gradient(120% 120% at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,12,4,.22) 100%);
+  box-shadow: inset 0 0 0 1px rgba(20,14,6,.28), inset 0 1px 3px rgba(0,0,0,.35); }
+/* the note is written by hand in the chin: felt-tip ink, never quite level, never starting at the same place */
+.gallery__note { display: flex; align-items: center; min-height: 0; aspect-ratio: auto; padding: 8px 2% 10px calc(1% + var(--indent, 0%)); font-family: 'Reenie Beanie', var(--serif); font-style: normal; font-size: clamp(1.25rem, 1.05rem + .55vw, 1.6rem); line-height: 1; letter-spacing: .01em; color: #1c2536; opacity: .9; rotate: var(--hand, -1deg); transform-origin: 0 50%; text-wrap: balance; }
+.gallery__item { container-type: inline-size; }
+.gallery__item .gallery__note { min-height: 15cqw; font-size: clamp(1.125rem, 7.4cqw, 1.7rem); }   /* the chin is a share of the print's width, as on the film */
+.gallery__item--mini .gallery__note { min-height: 27cqw; font-size: clamp(1.125rem, 8.6cqw, 1.7rem); }
 .gallery__item img, .gallery__item video { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s var(--ease-io), transform .6s var(--ease-out), filter .6s var(--ease-out); }
 .gallery__item.is-loaded img, .gallery__item.is-loaded video { opacity: 1; }
-.gallery__item:hover img, .gallery__item:hover video { transform: scale(1.01); filter: brightness(1.03); }
-.gallery__item.is-moving { transition: transform .45s var(--ease-out), opacity .4s var(--ease-out); }
+.gallery__item img, .gallery__item video { filter: contrast(1.05) saturate(.9) sepia(.1) brightness(1.02); }
+.gallery__item.is-moving { transition: transform .45s var(--ease-out), opacity .4s var(--ease-out), rotate .5s var(--ease-out); }
 .gallery__item.is-leaving { opacity: 0; transition: opacity .16s var(--ease-io); }
 .gallery__item.is-entering { opacity: 0; }
-.gallery__item:focus-visible { outline-offset: 3px; border-radius: 10px; }
+.gallery__item:focus-visible { outline-offset: 3px; border-radius: 2px; }
 /* a video item is a div: the link fills it and the play button sits beside the link, never inside it */
 .gallery__open { display: block; width: 100%; height: 100%; }
 .gallery__open:focus-visible { outline: none; box-shadow: none; }
@@ -631,7 +660,7 @@ body.has-lightbox { overflow: hidden; }
 .void a { border-bottom: 1px solid var(--hair); } .void a:hover { border-color: var(--ink); }
 
 /* 17 foot ------------------------------------------------------------ */
-footer.foot { position: relative; z-index: 1; padding: 0 0 40px; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.9) 30%); }
+footer.foot { position: relative; z-index: 1; padding: 0 0 40px; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.94) 96px); }
 .foot > .wrap { position: relative; padding-top: clamp(48px, 8vh, 96px); }
 .foot > .wrap::before { content: ''; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); height: 1px; background: var(--hair); }   /* the rule spans the content, like every section rule */
 .foot .grid { row-gap: var(--s5); }

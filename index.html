@@ -28,100 +28,73 @@
   <link rel="preload" href="/assets/fonts/LabGrotesque-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/LabGrotesqueMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/SourceSerif4-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="modulepreload" href="/assets/vendor/three.module.min.js">
-  <link rel="modulepreload" href="/assets/js/cubes.js?v=20260923b">
-  <link rel="stylesheet" href="/assets/css/white.css?v=20260923b">
-  <script type="module" src="/assets/js/white.js?v=20260923b"></script>
+  <link rel="stylesheet" href="/assets/css/white.css?v=20261207">
+  <script type="module" src="/assets/js/white.js?v=20261207"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://prannayh.com/#person","name":"Prannay Hebbar","givenName":"Prannay","familyName":"Hebbar","gender":"Male","url":"https://prannayh.com/","image":"https://prannayh.com/assets/images/prannay.jpg?v=2026-10","description":"Founder in San Francisco. Previously did AI research in test-time training, post-training for code, and computer-use agents. Built data and environments for Anthropic.","jobTitle":"Founder","knowsAbout":["Reinforcement learning","AI agents","Program synthesis","Web agents"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Stanford University","sameAs":"https://www.wikidata.org/wiki/Q41506"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","name":"B.Tech in Computer Science"},"address":{"@type":"PostalAddress","addressLocality":"San Francisco","addressRegion":"CA","addressCountry":"US"},"sameAs":["https://www.wikidata.org/wiki/Q141670065","https://orcid.org/0009-0001-4659-1075","https://x.com/Pran_Ker","https://github.com/Pran-Ker","https://www.linkedin.com/in/prannay/","https://scholar.google.com/citations?user=Y3jw_UgAAAAJ","https://openreview.net/profile?id=~Prannay_Hebbar1","https://openalex.org/A5120420815","https://huggingface.co/Pran-Ker","https://medium.com/@Pran-Ker","https://www.goodreads.com/user/show/193930535-prannay-hebbar"]},{"@type":"ProfilePage","@id":"https://prannayh.com/#webpage","url":"https://prannayh.com/","name":"Prannay Hebbar","mainEntity":{"@id":"https://prannayh.com/#person"}}]}</script>
-  <noscript><style>.ice-fallback{display:block}.hud,#main,.foot,.floor{opacity:1!important}.reveal,.rise{opacity:1;transform:none;animation:none}.fig__plate>img,.fig__plate>video{opacity:1;filter:none}.fig__plate::after{display:none}</style></noscript>
+  <noscript><style>.hud,#main,.foot,.floor{opacity:1!important}.reveal,.rise{opacity:1;transform:none;animation:none}.fig__plate>img,.fig__plate>video{opacity:1;filter:none}.fig__plate::after{display:none}</style></noscript>
 </head>
 <body data-state="instant">
 
 <a class="skip" href="#main" data-no-router>Skip to content</a>
 
-<canvas id="cubes" aria-hidden="true"></canvas>
 <div class="floor" aria-hidden="true"></div>
-<div class="ice-fallback" aria-hidden="true">
-  <div class="ice ice--a"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="ice ice--b"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="ice ice--c"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</div>
 
 <header class="hud">
   <a class="wordmark" href="/" aria-label="Prannay Hebbar, home">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.4 14.59 9.33 21.99 9.66 16.19 14.26 18.17 21.39 12 17.31 5.83 21.39 7.81 14.26 2.01 9.66 9.41 9.33z"/></svg>
     <span>Prannay Hebbar</span>
   </a>
   <nav class="nav" aria-label="Primary">
     <a href="/" aria-current="page">Home</a>
-    <a href="/blog">Writing</a>
     <a href="/principles">Principles</a>
     <a href="/gallery">Gallery</a>
     <a href="/more">More</a>
-    <a href="/contact">Contact</a>
   </nav>
-  <div class="transport" role="group" aria-label="Music">
-    <span class="tp-track"><span class="tp-title">Little Voices</span><span class="tp-artist">Lane 8</span></span>
-    <button class="tp-tap" type="button" hidden>Tap for sound</button>
-    <button class="tp-btn tp-mute" type="button" data-on="false" aria-label="Mute">
-      <svg class="ico-off" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5h1.8L6 1.5v7L3.3 6.5H1.5z" fill="currentColor"/><path d="M7.2 3.3a2.4 2.4 0 0 1 0 3.4" stroke="currentColor" stroke-width=".9" fill="none"/></svg>
-      <svg class="ico-on" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5h1.8L6 1.5v7L3.3 6.5H1.5z" fill="currentColor"/><path d="M7 3.8l2 2.4M9 3.8l-2 2.4" stroke="currentColor" stroke-width=".9"/></svg>
-    </button>
-    <span class="tp-time"><span class="vh">Elapsed </span><span class="tp-time__v">00:00</span></span>
-    <span class="beat" aria-hidden="true"></span>
-    <span class="tp-status vh" aria-live="polite"></span>
-  </div>
 </header>
 
 <main id="main" data-page="home" tabindex="-1">
+  <style data-page>
+    /* About: the links are marked like a highlighter over the lower half of the words, under an ink hairline */
+    main[data-page="home"] .prose a { border-bottom-color: var(--ink); background: linear-gradient(var(--fig-accent), var(--fig-accent)) 0 100% / 100% 48% no-repeat; transition: background-size var(--fast), border-color var(--fast); }
+    main[data-page="home"] .prose a:hover, main[data-page="home"] .prose a:focus-visible { background-size: 100% 100%; }
+    /* About: the white ground is only as wide as the text column, so the painting shows beside it */
+    main[data-page="home"] .about::before { display: none; }
+    main[data-page="home"] .about__box { position: relative; max-width: 720px; }
+    main[data-page="home"] .about__box::before {
+      content: ''; position: absolute; z-index: -1; pointer-events: none; inset: -40px -48px;
+      background: rgba(255,255,255,.94);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 40px), transparent), linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+              mask-image: linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 40px), transparent), linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+      -webkit-mask-composite: source-in; mask-composite: intersect;
+    }
+    /* Papers: the headline papers stay as rows; the rest sit closed under one disclosure, set small */
+    main[data-page="home"] .more-papers { position: relative; z-index: 1; border-top: 1px solid var(--hair); }
+    main[data-page="home"] .more-papers > summary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 0; cursor: pointer; list-style: none; font-family: var(--mono); font-size: var(--t-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ash); transition: color var(--fast); }
+    main[data-page="home"] .more-papers > summary::-webkit-details-marker { display: none; }
+    main[data-page="home"] .more-papers > summary::after { content: '+'; font-size: 13px; line-height: 1; }
+    main[data-page="home"] .more-papers[open] > summary::after { content: '\2212'; }
+    main[data-page="home"] .more-papers > summary:hover { color: var(--ink); }
+    main[data-page="home"] .more-papers .row { padding-top: 10px; padding-bottom: 10px; }
+    main[data-page="home"] .more-papers .row__what { font-size: var(--t-1); }
+    main[data-page="home"] .more-papers .row__deck { display: none; }
+  </style>
 
   <section class="hero wrap" aria-labelledby="name">
     <h1 id="name" class="display hero__name rise" style="--i:0"><span>Prannay</span> <span>Hebbar</span></h1>
   </section>
 
-  <section class="section wrap haze" aria-labelledby="work-h">
+  <section class="section wrap about" aria-labelledby="about-h">
+    <div class="about__box">
     <div class="sh reveal">
-      <h2 id="work-h">Selected work</h2>
-      <span class="sh__meta">2025 — 2026</span>
+      <h2 id="about-h">About</h2>
     </div>
-    <ul class="rows reveal">
-      <li class="row row--work">
-        <span class="row__yr">2026</span>
-        <span class="row__what">SIA, a self-improving autoresearcher<span class="row__deck">Agents rewrite their own scaffolds between generations, with no human in between. Deployed at Lawrence Livermore National Laboratory.</span></span>
-        <span class="row__num">80.81%<span class="row__unit">GPQA Diamond</span></span>
-        <span class="row__where">Hexo Labs</span>
-      </li>
-      <li class="row row--work">
-        <span class="row__yr">2026</span>
-        <span class="row__what">Socrates, a critique-and-revision ML agent<span class="row__deck">8.67% lower log loss than the baseline agent. Two papers submitted to COLM.</span></span>
-        <span class="row__num">6×<span class="row__unit">faster convergence</span></span>
-        <span class="row__where">Hexo Labs</span>
-      </li>
-      <li class="row row--work">
-        <span class="row__yr">2025</span>
-        <span class="row__what"><a href="https://arxiv.org/abs/2504.11543" target="_blank" rel="noopener">REAL benchmark<span class="vh"> (opens in a new tab)</span></a>, NeurIPS 2025<span class="row__deck">Deterministic replicas of eleven real websites. Frontier models top out around 41%.</span></span>
-        <span class="row__num">112<span class="row__unit">tasks · 11 sites</span></span>
-        <span class="row__where">AGI Inc</span>
-      </li>
-      <li class="row row--work">
-        <span class="row__yr">2025</span>
-        <span class="row__what">AGI-0, computer-use agent<span class="row__deck">#1 on OSWorld in October 2025. GRPO and VerL pipelines underneath.</span></span>
-        <span class="row__num">76.26%<span class="row__unit">OSWorld</span></span>
-        <span class="row__where">AGI Inc</span>
-      </li>
-      <li class="row row--work">
-        <span class="row__yr">2025</span>
-        <span class="row__what"><a href="https://github.com/agi-inc/agisdk" target="_blank" rel="noopener">agisdk<span class="vh"> (opens in a new tab)</span></a><span class="row__deck">Web agent, harness, sandbox sites, benchmarking. Every major model and framework has been run through it.</span></span>
-        <span class="row__num">17k<span class="row__unit">downloads · 398 stars</span></span>
-        <span class="row__where">Open source</span>
-      </li>
-      <li class="row row--work">
-        <span class="row__yr">2026</span>
-        <span class="row__what"><a href="/blog/cad-reward-design">CAD and simulation RL environments</a> for frontier models<span class="row__deck">Reward design for parts that have to exist in the physical world. A frontier model against a spring from 1976.</span></span>
-        <span class="row__num">1,758<span class="row__unit">scored rollouts</span></span>
-        <span class="row__where">Essay</span>
-      </li>
-    </ul>
+    <div class="prose reveal">
+      <p>Recently, I have been working on training data for Anthropic's Fable with CAD, CAE, and robotics data. I co-authored <a href="https://arxiv.org/abs/2606.07682" target="_blank" rel="noopener">SWE-Marathon<span class="vh"> (opens in a new tab)</span></a> (NeurIPS). OpenAI, Meta, Zhipu (GLM), Moonshot (Kimi), and other labs use it to evaluate their models and agents.</p>
+      <p>At <a href="https://hexo.ai" target="_blank" rel="noopener">Hexo Labs<span class="vh"> (opens in a new tab)</span></a>, I was a Founding AI Engineer and built <a href="https://arxiv.org/abs/2605.27276" target="_blank" rel="noopener">SIA<span class="vh"> (opens in a new tab)</span></a>, a self-improving agent. Each generation, SIA edits its own harness, runs RL on its own weights, and picks a harder task. On H100 CUDA kernel optimization, it wrote a <a href="https://trimul-deploy.vercel.app/" target="_blank" rel="noopener">kernel<span class="vh"> (opens in a new tab)</span></a> 14x faster than the Claude Code solution. Worked with <a href="https://guestrin.su.domains" target="_blank" rel="noopener">Carlos Guestrin<span class="vh"> (opens in a new tab)</span></a> (co-creator of XGBoost) to implement improvements on test-time training. Five papers from this work were published at ICML 2026.</p>
+      <p>At <a href="https://www.theagi.company" target="_blank" rel="noopener">AGI Inc<span class="vh"> (opens in a new tab)</span></a>, I was Founding AI Researcher, founded by <a href="https://divyanshgarg.com" target="_blank" rel="noopener">Div Garg<span class="vh"> (opens in a new tab)</span></a> and backed by Anthropic and Menlo Ventures. Authored on <a href="https://arxiv.org/abs/2504.11543" target="_blank" rel="noopener">REAL<span class="vh"> (opens in a new tab)</span></a> (NeurIPS), browser RL environments, and benchmarking. We trained computer-use agents using GRPO on this, and AGI-0 (our agent) was at the <a href="https://www.theagi.company/blog/osworld" target="_blank" rel="noopener">top of the OSWorld leaderboard<span class="vh"> (opens in a new tab)</span></a> for a while. I also built <a href="https://github.com/agi-inc/agisdk" target="_blank" rel="noopener">agisdk<span class="vh"> (opens in a new tab)</span></a> (17k downloads), created <a href="https://github.com/agi-inc/claude-web" target="_blank" rel="noopener">Claude-Web<span class="vh"> (opens in a new tab)</span></a>, assembled 8M GUI-interaction images, and distilled Doubao 1.5VL into UI-TARS.</p>
+      <p>Stanford, in 2024. Most notably, Convex Optimization with <a href="https://stanford.edu/~boyd/" target="_blank" rel="noopener">Stephen Boyd<span class="vh"> (opens in a new tab)</span></a> and High-Performance Computing with <a href="https://profiles.stanford.edu/42097" target="_blank" rel="noopener">Steven Jones<span class="vh"> (opens in a new tab)</span></a>, where we visited the Intel data center and worked on GPU topology, interconnect bandwidth, and memory hierarchy. I chose to defer my completion of the master's at Stanford.</p>
+      <p>Before research, I spent two years at Aethereus, acquired by <a href="https://www.myridius.com" target="_blank" rel="noopener">Myridius<span class="vh"> (opens in a new tab)</span></a> for a low nine-figure exit, where I led the cardholder platform for Bread Financial across 46 partner brands as an FDE.</p>
+    </div>
+    </div>
   </section>
 
   <section class="section wrap" aria-labelledby="runs-h">
@@ -153,28 +126,6 @@
     </div>
   </section>
 
-  <section class="section wrap haze" aria-labelledby="traj-h">
-    <div class="sh reveal">
-      <h2 id="traj-h">Trajectory</h2>
-      <span class="sh__meta">Dallas, Jan 2023 → San Francisco, Jul 2026</span>
-    </div>
-    <div class="trajectory reveal">
-      <!-- montage.js renders the map frames into [data-montage] and marks the stop the frames are at on the list -->
-      <div class="montage" data-montage data-montage-stops="traj-stops" title="Map data © OpenStreetMap contributors">
-        <noscript><img src="/assets/images/trajectory.gif" alt="Map sequence of the route from Dallas, January 2023, to San Francisco, July 2026" width="1200" height="900" loading="lazy"></noscript>
-      </div>
-      <ol class="montage__stops" id="traj-stops" data-montage-stops aria-label="The seven stops">
-        <li><span>Jan 2023</span><span><b>Dallas.</b> One month's notice, a forex card, no savings. Consulting for Bread Financial and California Lawyers for the Arts.</span></li>
-        <li><span>2024</span><span><b>Dallas → San Francisco.</b> Deadline set by the Stanford Codex hackathon. Hostels, East Coast hours, every event in the city.</span></li>
-        <li><span>2024</span><span><b>Stanford.</b> Convex Optimization under Stephen Boyd. High-performance computing.</span></li>
-        <li><span>2024 – 2025</span><span><b>Palo Alto.</b> Mister Sparky: FDD signed, lease settled, then the numbers stopped fitting. Loan cancelled. Clean exit.</span></li>
-        <li><span>Mar 2025</span><span><b>San Francisco, AGI Inc.</b> Scouted at a hackathon. REAL benchmark to NeurIPS. AGI-0 to #1 on OSWorld.</span></li>
-        <li><span>Dec 2025</span><span><b>Santa Clara, Hexo Labs.</b> SIA reaches 80.81% on GPQA Diamond.</span></li>
-        <li aria-current="step"><span>Jul 2026</span><span><b>San Francisco. Founder.</b></span></li>
-      </ol>
-    </div>
-  </section>
-
   <section class="section wrap haze" aria-labelledby="papers-h">
     <div class="sh reveal">
       <h2 id="papers-h">Papers</h2>
@@ -194,15 +145,19 @@
         </a>
       </li>
       <li>
-        <a class="row row--essay row--nonum" href="https://arxiv.org/abs/2607.19056" target="_blank" rel="noopener">
-          <span class="row__what">Vector-Bench: Can Models Surgically Edit SVG Code?<span class="ext" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span><span class="row__deck">Forty dense SVG repair tasks with a binary specification reward. The best of 34 model endpoints passes 15% of them.</span></span>
-          <span class="row__meta">2026 · arXiv · Co-first author</span>
-        </a>
-      </li>
-      <li>
         <a class="row row--essay row--nonum" href="https://arxiv.org/abs/2504.11543" target="_blank" rel="noopener">
           <span class="row__what">REAL: Benchmarking Autonomous Agents on Deterministic Simulations of Real Websites<span class="ext" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span><span class="row__deck">Eleven real websites, replicated deterministically, 112 tasks. Frontier models top out around 41%.</span></span>
           <span class="row__meta">2025 · NeurIPS · Co-author</span>
+        </a>
+      </li>
+    </ul>
+    <details class="more-papers reveal">
+      <summary>More papers</summary>
+      <ul class="rows">
+      <li>
+        <a class="row row--essay row--nonum" href="https://arxiv.org/abs/2607.19056" target="_blank" rel="noopener">
+          <span class="row__what">Vector-Bench: Can Models Surgically Edit SVG Code?<span class="ext" aria-hidden="true">↗</span><span class="vh"> (opens in a new tab)</span><span class="row__deck">Forty dense SVG repair tasks with a binary specification reward. The best of 34 model endpoints passes 15% of them.</span></span>
+          <span class="row__meta">2026 · arXiv · Co-first author</span>
         </a>
       </li>
       <li>
@@ -229,28 +184,8 @@
           <span class="row__meta">2026 · ICML Workshop · Co-author</span>
         </a>
       </li>
-    </ul>
-  </section>
-
-  <section class="section wrap haze" aria-labelledby="writing-h">
-    <div class="sh reveal">
-      <h2 id="writing-h">Writing</h2>
-      <span class="sh__meta"><a href="/blog">All essays →</a></span>
-    </div>
-    <ul class="rows reveal">
-      <li>
-        <a class="row row--essay row--nonum" href="/blog/cad-reward-design">
-          <span class="row__what">1976<span class="row__deck">A frontier model meets a fifty-year-old spring. Reward design for CAD and simulation, rung by rung.</span></span>
-          <span class="row__meta">Jul 2026 · 13 min · Physics environments</span>
-        </a>
-      </li>
-      <li>
-        <a class="row row--essay row--nonum" href="/blog/designing-agent-systems">
-          <span class="row__what">It Forgets Everything. It Sometimes Lies. Build Around It.<span class="row__deck">The model is the most reliable part of your agent. Everything you wrap around it is where the failures live.</span></span>
-          <span class="row__meta">Jun 2026 · 14 min · Agent systems</span>
-        </a>
-      </li>
-    </ul>
+      </ul>
+    </details>
   </section>
 
 </main>
@@ -258,6 +193,7 @@
 <footer class="foot">
   <div class="wrap grid">
     <ul class="foot__links">
+      <li><a href="/contact">Contact</a></li>
       <li><a href="https://x.com/Pran_Ker" target="_blank" rel="noopener">X</a><span aria-hidden="true">↗</span></li>
       <li><a href="https://github.com/Pran-Ker" target="_blank" rel="noopener">GitHub</a><span aria-hidden="true">↗</span></li>
       <li><a href="https://www.linkedin.com/in/prannay/" target="_blank" rel="noopener">LinkedIn</a><span aria-hidden="true">↗</span></li>

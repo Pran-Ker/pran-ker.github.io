@@ -74,7 +74,7 @@ const beat = cb => { beatSubs.add(cb); return () => beatSubs.delete(cb); };
 const music = {
   status: 'idle',          // idle | loading | ready | playing | paused | blocked | lost
   player: null, ready: false, wantPlay: false, buffering: false, _api: null, _blockTimer: 0, _readyTimer: 0,
-  muted: !!store.get(MUTE_KEY, false),
+  muted: false,                                              // no mute control on the page any more, so an old stored mute must not silence the track for good
   volume: Number(store.get(VOL_KEY, 70)) || 70,
   subs: new Set(),
   on(cb) { this.subs.add(cb); return () => this.subs.delete(cb); },
@@ -171,7 +171,13 @@ const music = {
 /* ------------------------------------------------------------------ transport HUD */
 const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 function mountTransport() {
-  const el = $('.transport'); if (!el) return;
+  // December 2026: the pages ship no transport (Prannay removed the widget; the track just plays). Without it
+  // this still lifts a blocked start on the first gesture and keeps the beat clock in step with the track.
+  const unblock = () => { if (music.status === 'blocked') music.play(); };
+  document.addEventListener('pointerdown', unblock, { passive: true });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') unblock(); });
+  const el = $('.transport');
+  if (!el) { setInterval(() => { if (music.status === 'playing') clock.sync(music.time()); }, 250); return; }
   const title = $('.tp-title', el), time = $('.tp-time__v', el) || $('.tp-time', el), status = $('.tp-status', el);
   const mute = $('.tp-mute', el), tap = $('.tp-tap', el);       // no play/pause: the track plays, mute is the one control
   // the live region speaks only for transitions a listener needs: a refusal, a loss, a press
@@ -195,10 +201,6 @@ function mountTransport() {
   music.on(render); render(music.status);
   mute && mute.addEventListener('click', () => music.toggleMute());
   tap && tap.addEventListener('click', () => { pressed = true; music.play(); });
-  // a blocked start lifts on the next deliberate gesture anywhere: a press, Enter or Space — not a Tab
-  const unblock = () => { if (music.status === 'blocked') music.play(); };
-  document.addEventListener('pointerdown', unblock, { passive: true });
-  document.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') unblock(); });
   setInterval(() => {
     if (music.status === 'playing') { const t = music.time(); clock.sync(t); setText(time, fmt(t)); }
   }, 250);
@@ -297,7 +299,7 @@ function mountAuto(root = document) {
   });
   $$('[data-gallery]:not([data-mounted])', root).forEach(el => {
     el.dataset.mounted = '';
-    keep(el, import('/assets/js/gallery.js').then(m => m.mountGallery(el)));
+    keep(el, import('/assets/js/gallery.js?v=20261207').then(m => m.mountGallery(el)));
   });
 }
 function unmountAuto() {

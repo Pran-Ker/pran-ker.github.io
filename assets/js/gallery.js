@@ -1,4 +1,4 @@
-/* gallery.js — column masonry on white. mountGallery(el) → Promise<{ destroy }>
+/* gallery.js — column masonry of instant prints on white: each item is a white-bordered print, a little askew, with its manifest `note` written in the bottom margin. mountGallery(el) → Promise<{ destroy }>
    el is [data-gallery]; el.dataset.src is the manifest (default /assets/gallery/manifest.json).
    Items are placed shortest-column-first in chronological order (year, then manifest order), 4 / 3 / 2
    equal columns (1100px, 720px). Filtering re-flows with a FLIP transition: leaving items fade, the rest
@@ -76,14 +76,21 @@ export async function mountGallery(el) {
   const byEl = new Map();
 
   const loaded = it => it.el.classList.add('is-loaded');
+  // each print is a small instant photo: its note is written in the bottom margin, and it sits a little askew (seeded by id, so it never changes)
+  // Seeded by id, so nothing ever moves between visits: the print's tilt, a few px of drift off the grid, and the slant and indent of the handwriting.
+  const rnd = (id, salt) => { let x = 2166136261 ^ salt; for (const c of id) x = Math.imul(x ^ c.charCodeAt(0), 16777619) >>> 0; x ^= x >>> 13; x = Math.imul(x, 0x5bd1e995) >>> 0; return ((x ^ (x >>> 15)) >>> 0) / 4294967295; };
+  const tilt = it => `; --tilt: ${(rnd(it.id, 1) * 6 - 3).toFixed(2)}deg; --dx: ${(rnd(it.id, 2) * 10 - 5).toFixed(1)}px; --dy: ${(rnd(it.id, 3) * 12 - 6).toFixed(1)}px; --hand: ${(rnd(it.id, 4) * 3.4 - 2.2).toFixed(2)}deg; --indent: ${(rnd(it.id, 5) * 9).toFixed(1)}%`;
+  // real film: a landscape frame is an Instax Wide window (99 × 62), a portrait one an Instax Mini (46 × 62); the photo is cropped to it
+  const film = it => it.w >= it.h ? 'wide' : 'mini';
+  const noteOf = it => it.note ? h('span', { class: 'gallery__note', 'aria-hidden': 'true', text: it.note }) : null;
   for (const it of all) {
-    const ar = `--ar: ${it.w} / ${it.h}`;
+    const ar = `--ar: ${film(it) === 'wide' ? '99 / 62' : '46 / 62'}`;
     if (it.kind === 'video') {
       const video = h('video', { muted: true, loop: true, playsinline: true, preload: 'none', poster: it.poster, width: it.w, height: it.h, 'aria-hidden': 'true', tabindex: '-1' });
       video.muted = true;
       const open = h('a', { class: 'gallery__open', href: it.src, 'aria-label': altOf(it) + '. Open' }, video);
       const play = h('button', { class: 'gallery__play', type: 'button', 'data-on': 'false', html: ICO_PLAY + ICO_PAUSE });
-      it.el = h('div', { class: 'gallery__item gallery__item--video', style: ar }, open, play);
+      it.el = h('div', { class: `gallery__item gallery__item--video gallery__item--${film(it)}`, style: ar + tilt(it) }, h('div', { class: 'gallery__photo' }, open, play), noteOf(it));
       it.video = video; it.play = play; it.userPaused = reduced; it.open = open;
       const sync = () => { const on = !video.paused; play.dataset.on = on ? 'true' : 'false'; play.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} ${nameOf(it)} clip`); };
       video.addEventListener('play', sync); video.addEventListener('pause', sync); sync();
@@ -92,7 +99,7 @@ export async function mountGallery(el) {
       videoIo && videoIo.observe(it.el);
     } else {
       const img = h('img', { src: it.thumb || it.src, width: it.w, height: it.h, alt: altOf(it), loading: 'lazy', decoding: 'async' });
-      it.el = h('a', { class: 'gallery__item', href: it.src, style: ar }, img);
+      it.el = h('a', { class: `gallery__item gallery__item--${film(it)}`, href: it.src, style: ar + tilt(it) }, h('span', { class: 'gallery__photo' }, img), noteOf(it));
       it.open = it.el;
       if (img.complete && img.naturalWidth) loaded(it);
       else { img.addEventListener('load', () => loaded(it), { once: true }); img.addEventListener('error', () => loaded(it), { once: true }); }
@@ -113,11 +120,12 @@ export async function mountGallery(el) {
     const gap = parseFloat(getComputedStyle(cols).columnGap) || 24;
     const colW = Math.max(1, (cols.clientWidth - gap * (n - 1)) / n);
     const gapU = gap / colW;
+    const frame = it => it.el.offsetHeight / colW;           // the whole print (photo box keeps its aspect-ratio before the image loads, so this is exact)
     const heights = new Array(n).fill(0);
     for (const it of list) {
       let c = 0; for (let i = 1; i < n; i++) if (heights[i] < heights[c] - 1e-6) c = i;
       colEls[c].append(it.el); it.el.hidden = false;
-      heights[c] += it.h / it.w + gapU;
+      heights[c] += frame(it) + gapU;
     }
     for (const it of all) if (!list.includes(it)) { it.el.hidden = true; if (it.video && !it.video.paused) it.video.pause(); }
     shown = list;
@@ -227,7 +235,7 @@ export async function mountGallery(el) {
       else lbImg.addEventListener('load', () => lbMedia.classList.add('is-ready'), { once: true });
       for (const d of [1, -1]) { const nb = list[(lbIndex + d + list.length) % list.length]; if (nb.kind !== 'video') { const p = new Image(); p.src = nb.src; } }
     }
-    lbCap.firstChild.textContent = `${it.albumTitle} · ${it.year}`;
+    lbCap.firstChild.textContent = it.note ? `${it.note} — ${it.albumTitle} · ${it.year}` : `${it.albumTitle} · ${it.year}`;
     lbPrev.disabled = lbNext.disabled = list.length < 2;
   };
   const INERT = '.hud, main#main, footer.foot';
